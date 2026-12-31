@@ -825,8 +825,12 @@ function seg(){$('#me').value=opt.name;if(opt.need===6&&opt.n>1)opt.need=3;$('#r
 function foes(){let L=(opt.foes||[]).filter(i=>NPC[i]&&i!==opt.av);if(L.length<5)L.push(...shuf([...NPC.keys()].filter(i=>i!==opt.av&&!L.includes(i))).slice(0,5-L.length));opt.foes=L;ls.set('qd3-opt',opt);
  $('#foes').innerHTML=`<div class="fl">${L.slice(0,opt.n).map((i,j)=>`<button data-j="${j}" aria-label="غيّر ${NPC[i].n}">${face(i,IDLE[i])}<b>${NPC[i].n}</b></button>`).join('')}</div><button id="mixf" class="lnk">خصوم غيرهم</button>`;
  document.querySelectorAll('#foes [data-j]').forEach(b=>b.onclick=()=>cast('اختر الخصم',[...NPC.keys()].filter(i=>i!==opt.av),i=>{const j=+b.dataset.j,k=opt.foes.indexOf(i);if(k>=0)opt.foes[k]=opt.foes[j];opt.foes[j]=i;foes()}));
- {const l=L.slice(0,opt.n),n=l.length;$('#hb').innerHTML=l.map((i,k)=>`<span style="left:${50+(n>1?(k/(n-1)-.5)*(n>3?80:58):0)}%;--d:${n>1?Math.abs(k/(n-1)-.5)*2:0}">${face(i,IDLE[i])}</span>`).join('')}
+ {const l=L.slice(0,opt.n),n=l.length;$('#hb').innerHTML=l.map((i,k)=>`<span style="left:${50+(n>1?(k/(n-1)-.5)*(n>3?80:58):0)}%;--d:${n>1?Math.abs(k/(n-1)-.5)*2:0}">${face(i,IDLE[i])}</span>`).join('');hbFit()}
  $('#mixf').onclick=()=>{opt.foes=[];foes()}}
+/* شخصيات الرئيسية تقعد على حافة الطاولة مهما كان مقاس الشاشة */
+function hbFit(){const P=$('#home .pic'),f=$('#home .pic .felt'),h=$('#hb');if(!P||!P.clientWidth)return;const o=P.getBoundingClientRect(),a=f.getBoundingClientRect(),b=h.getBoundingClientRect(),rx=a.width/2,ry=a.height/2,cx=a.left+rx,cy=a.top+ry;
+ h.querySelectorAll('span').forEach(s=>{const x=b.left+b.width*parseFloat(s.style.left)/100,k=Math.min(.98,Math.abs(x-cx)/rx),y=cy-ry*Math.sqrt(1-k*k);s.style.bottom=(b.bottom-y-a.height*.045)+'px'})}
+addEventListener('resize',()=>{if(!$('#home').hidden)hbFit()});
 function cast(t,L,fn){sheet(`<h2>${t}</h2><div class="cast">${L.map(i=>`<button data-v="${i}">${face(i,IDLE[i])}<b>${i===18?'أنت':NPC[i].n}</b></button>`).join('')}</div>`);on('[data-v]',i=>{hide();fn(+i)})}
 $('#myav').onclick=()=>cast('اختر شخصيتك',HUMAN,i=>{opt.av=i;seg()});
 $('#solo').onclick=()=>{G={mode:'solo',s:E.create([{name:nm(opt.name)||'اللاعب',av:opt.av,f:AV[opt.av].f||0},...bots(opt.foes.slice(0,opt.n),opt.lv)],gameOpt(opt.n+1,'ts'))};play()};
