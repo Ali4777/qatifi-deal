@@ -1,12 +1,12 @@
 /* ترجمة الواجهة */
 const UIEN={
 "{0} صحى من {1} وبيلعب دوره": "{0} woke up from {1} and is taking their turn",
-"{0} غرف": "{0} rooms",
-"{0} لاعبين": "{0} players",
+"غرف: {0}": "Rooms: {0}",
+"لاعبين: {0}": "Players: {0}",
 "{0} متصل الحين": "{0} online now",
 "{0} مجموعات بعد {1} دور.": "{0} sets after {1} turns.",
 "{0} من {1}": "{0} of {1}",
-"{0} يتابعون": "{0} watching",
+"يتابعون: {0}": "Watching: {0}",
 "{0} يده فاضية وبيسحب 5": "{0} has an empty hand and is about to draw 5",
 "، بدون حركة": ", no play used",
 "آخر بطاقة": "Last card",
