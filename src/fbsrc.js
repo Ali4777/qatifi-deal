@@ -1,0 +1,4 @@
+import{initializeApp}from'firebase/app';
+import{initializeAuth,browserLocalPersistence,indexedDBLocalPersistence,inMemoryPersistence,onAuthStateChanged,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from'firebase/auth';
+import{getDatabase,ref,onValue,onDisconnect,set,get,remove,update,serverTimestamp,goOffline,goOnline}from'firebase/database';
+window.FB={initializeApp,initializeAuth,persist:[indexedDBLocalPersistence,browserLocalPersistence,inMemoryPersistence],onAuthStateChanged,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,getDatabase,ref,onValue,onDisconnect,set,get,remove,update,serverTimestamp,goOffline,goOnline};
