@@ -10,3 +10,4 @@ shutil.copy('db.rules.json',D+'database.rules.json');os.makedirs(D+'src',exist_o
 for f in os.listdir('.'):
     if f.endswith(('.js','.css','.py','.json')) or f=='page.html':shutil.copy(f,D+'src/'+f)
 shutil.copytree('stages',D+'src/stages',dirs_exist_ok=True)
+shutil.copytree('av',D+'av',dirs_exist_ok=True);shutil.copy('/home/claude/qd/r3/av.py',D+'src/av.py');shutil.copy('/home/claude/qd/r3/ch3.py',D+'src/ch3.py')

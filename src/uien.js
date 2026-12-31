@@ -1,5 +1,5 @@
 /* ترجمة الواجهة */
-const UIEN={
+const UIEN={"لفل {0}": "Level {0}", "أصلع": "Bald", "بدون": "None", "لون {0}": "Colour {0}", "الشخصية": "Character", "ولد": "Boy", "بنت": "Girl", "لون البشرة": "Skin colour", "لون الشعر": "Hair colour", "صمم شخصيتك": "Design your character", "عشوائي": "Shuffle", "احفظ": "Save", "ينفتح في لفل {0}": "Unlocks at level {0}", "انحفظت شخصيتك": "Character saved", "الصور ما وصلت. تأكد من النت.": "The pictures didn't load. Check your internet.", "شعر": "Hair", "نظارة": "Glasses", "عيون": "Eyes", "قبعة": "Hat", "بدلة": "Outfit", "ثيم": "Theme", "وصلت أعلى لفل!": "You reached the top level!", "{0} من {1} نقطة للفل {2}": "{0} of {1} points to level {2}", "اللفلات والمكافآت": "Levels and rewards", "اللعبة 10 نقاط والفوز 25. وأونلاين اللعبة 20 والفوز 45.": "A game gives 10 points, a win 25. Online, 20 and 45.", "البداية": "Start", "وصلت لفل {0}!": "You reached level {0}!", "انفتح لك:": "You unlocked:", "سجل حسابك وافتحه في لفل {0}": "Sign up and unlock it at level {0}", "الجسم": "Body", "الشعر": "Hair", "العيون": "Eyes", "النظارات": "Glasses", "القبعات": "Hats", "البدلات": "Outfits", "اللحية": "Beard", "المكافآت": "Rewards", "الإضاءة": "Light", "+{0} نقطة": "+{0} points",
 "{0} صحى من {1} وبيلعب دوره": "{0} woke up from {1} and is taking their turn",
 "غرف: {0}": "Rooms: {0}",
 "لاعبين: {0}": "Players: {0}",

@@ -19,7 +19,7 @@ cardNames();
 const E={
  shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
  create(players,opt){const s={ver:1,pid:0,opt:{need:3,lim:0,time:8,...opt},deck:E.shuffle(CARDS.map(c=>c.id)),disc:[],auc:[],cur:0,plays:0,vip:0,pend:null,win:null,turn:0,last:null,peek:null,log:[],
-   P:players.map(p=>({name:p.name,bot:p.bot||0,f:p.f||0,av:p.av||0,hand:[],bank:[],L:{},B:{},K:{},shield:0,shc:null,sleep:0,one:0,nodraw:0}))};
+   P:players.map(p=>({name:p.name,u:p.u||null,bot:p.bot||0,f:p.f||0,av:p.av||0,hand:[],bank:[],L:{},B:{},K:{},shield:0,shc:null,sleep:0,one:0,nodraw:0}))};
   for(const p of s.P)p.hand=s.deck.splice(0,5);s.cur=Math.floor(Math.random()*s.P.length);E.begin(s);E.settle(s);return s},
  say(s,k,a,c,w,b){if(s.mute)return;s.log.push({i:(s.log.at(-1)?.i||0)+1,k,a,c:c??null,w:w??null,b:b||null});if(s.log.length>80)s.log.shift()},
  draw(s,p,n){let k=0;while(n--){if(!s.deck.length){if(!s.disc.length)break;s.deck=E.shuffle(s.disc);s.disc=[]}p.hand.push(s.deck.pop());k++}return k},

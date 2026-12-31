@@ -19,6 +19,7 @@ const Cloud=(()=>{const cfg={apiKey:'AIzaSyCRqxRXiX4r7ZMrRsLMIw_QOPL4tW5w2e4',au
  C.out=async()=>{try{if(C.up)await F.remove(here());await F.signOut(auth)}catch(e){}};
  /* نتيجة لعبة: k = s ضد الكمبيوتر، o أونلاين */
  C.score=async(k,w)=>{if(!C.me||!C.on)return;const a=C.me[k]||{g:0,w:0},b={g:a.g+1,w:a.w+(w?1:0)};C.me={...C.me,[k]:b};delete cache[C.uid];ping();try{await F.update(F.ref(db,'users/'+C.uid),{[k]:b,t:fresh()})}catch(e){await load();ping()}};
+ C.look=async s=>{if(!C.me)return'ما فيه اتصال بالحسابات الحين.';try{await F.update(F.ref(db,'users/'+C.uid),{lk:s});C.me={...C.me,lk:s};delete cache[C.uid];ping();return''}catch(e){return why(e)}};
  C.avatar=av=>{if(C.me&&C.me.av!==av){C.me.av=av;F.update(F.ref(db,'users/'+C.uid),{av}).catch(()=>{})}};
  C.start=()=>{if(!F||!/^https?:/.test(location.protocol)||window.QD_NOFB)return;try{const app=F.initializeApp(cfg);auth=F.initializeAuth(app,{persistence:F.persist});db=F.getDatabase(app);C.on=true;
    F.onAuthStateChanged(auth,async u=>{if(!u){C.uid=C.me=C.name=null;ping();F.signInAnonymously(auth).catch(()=>{});return}if(C.uid!==u.uid){C.uid=u.uid;await load();hi();listen();ping()}});

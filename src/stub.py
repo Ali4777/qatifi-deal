@@ -1,0 +1,8 @@
+STUB="""window.QD_FAST=99999;window.QD_BROKERS=['ws://127.0.0.1:9911'];
+{const D={online:{a:{t:{t:1,r:0}},b:{x:{t:1,r:2},y:{t:1,r:0}}},rooms:{r1:{u:'a',h:'أبو حسين',av:4,c:'ABC34',n:3,p:1,st:2,w:2,t:Date.now()},r2:{u:'b',h:'زينب',av:5,c:'QWE77',n:2,p:0,st:1,w:0,t:Date.now()-5000},r3:{u:'c',h:'مجهول',av:8,c:'',n:4,p:1,st:4,w:0,t:Date.now()}},users:{}},L=[];
+const get=p=>p.split('/').reduce((o,k)=>o?.[k],D)??null,put=(p,v)=>{const k=p.split('/'),l=k.pop();let o=D;for(const x of k)o=o[x]=o[x]||{};if(v==null)delete o[l];else o[l]=JSON.parse(JSON.stringify(v),(k,x)=>x==='@now'?Date.now():x);L.forEach(f=>f())};window.D=D;
+const A={currentUser:null},subs=[];const go=u=>{A.currentUser=u;subs.forEach(f=>f(u))},acc={};
+const S={initializeApp:()=>({}),initializeAuth:()=>A,persist:[],getDatabase:()=>({}),onAuthStateChanged:(a,f)=>{subs.push(f);setTimeout(()=>f(A.currentUser))},signInAnonymously:async()=>go({uid:'anon1',isAnonymous:true}),
+createUserWithEmailAndPassword:async(a,m,p)=>{if(acc[m])throw{code:'auth/email-already-in-use'};acc[m]=p;go({uid:'U'+m.slice(0,6),email:m});return{user:A.currentUser}},signInWithEmailAndPassword:async(a,m,p)=>{if(acc[m]!==p)throw{code:'auth/invalid-credential'};go({uid:'U'+m.slice(0,6),email:m})},signOut:async()=>go(null),
+ref:(d,p)=>p,onValue:(p,f)=>{const g=()=>f({val:()=>p==='.info/connected'?true:get(p)});if(p[0]!=='.')L.push(g);setTimeout(g);return()=>L.splice(L.indexOf(g),1)},onDisconnect:()=>({remove:async()=>{},cancel:async()=>{}}),set:async(p,v)=>put(p,v),get:async p=>({val:()=>get(p)}),remove:async p=>put(p,null),update:async(p,v)=>{for(const k in v)put(p+'/'+k,v[k])},serverTimestamp:()=>'@now',goOffline(){},goOnline(){}};
+Object.defineProperty(window,'FB',{get:()=>S,set(){}})}"""
